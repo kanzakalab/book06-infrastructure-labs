@@ -1,0 +1,15 @@
+# Optional step: the model server's image, built in two stages. The weights are NOT in it.
+# Pin both bases by digest in VERSIONS.md before building; the tags here are placeholders.
+FROM gpu-devel:12.4 AS build
+WORKDIR /src
+COPY requirements.lock .
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.lock
+
+FROM gpu-runtime:12.4 AS runtime
+RUN useradd --uid 10001 --no-create-home serve
+COPY --from=build /wheels /wheels
+RUN pip install --no-cache-dir --no-index /wheels/* && rm -rf /wheels
+COPY policydesk/ /app/policydesk/
+USER 10001
+ENV MODEL_DIR=/models
+ENTRYPOINT ["python", "-m", "policydesk.serve"]

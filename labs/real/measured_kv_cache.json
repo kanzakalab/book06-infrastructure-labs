@@ -1,0 +1,42 @@
+{
+ "qwen2.5:7b-instruct": {
+  "loaded GB by context": {
+   "2048": 4.64,
+   "8192": 5.15,
+   "16384": 5.47,
+   "32768": 6.43
+  },
+  "measured MB per token": 0.0584,
+  "formula MB per token": 0.0573,
+  "speed by prompt length": [
+   {
+    "prompt tokens": 466,
+    "prefill s": 1.28,
+    "prefill tokens/s": 364,
+    "decode tokens/s": 25.7
+   },
+   {
+    "prompt tokens": 3869,
+    "prefill s": 9.9,
+    "prefill tokens/s": 391,
+    "decode tokens/s": 29.8
+   },
+   {
+    "prompt tokens": 15336,
+    "prefill s": 41.78,
+    "prefill tokens/s": 367,
+    "decode tokens/s": 21.3
+   }
+  ]
+ },
+ "qwen2.5:3b": {
+  "loaded GB by context": {
+   "2048": 2.09,
+   "8192": 2.41,
+   "16384": 2.73,
+   "32768": 3.37
+  },
+  "measured MB per token": 0.0417,
+  "formula MB per token": 0.0369
+ }
+}
